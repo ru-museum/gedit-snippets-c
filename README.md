@@ -22,64 +22,35 @@ gedit v51.1
 gcc (Debian 16.2.0-9) 16.2.0  
 meson 1.12.1
 
-# 使用手順
-1. プラグインファイル`exttools.plugin`と`libexttools.so`を配置します：
+# Snippets の使用方法
+
+## プラグインの配置と有効化
+1. プラグインファイル`exttools.plugin`と`libexttools.so`を以下に配置します：
 ~~~
 /.local/share/gedit/plugins/
                         ├── exttools.plugin
                         └── libexttools.so
 ~~~
-2. Menu（☰） ⇨ 設定（Preferences） ⇨ Plugins  
+2. プラグインを有効化します：  
+ Menu（☰） ⇨ 設定（Preferences） ⇨ Plugins  
 [レ] &nbsp;&nbsp;**C External Tools**
-3. `Menu`（&#9776;） ⇨ `Tools` ⇨ `External Tools` ⇨ `Manage External Tools..` で管理画面を開きます。  
-4. 「外部ツールの管理（Manage External Tools）」で `Tool` を追加設定し、`Shortcut`キーを紐付けます。  
-参照：**(A) 添付script(Tex 用) の利用**
 
-# 自身によるコンパイル
-- `exttools.c` を修正したい、或いは自身でコンパイルする場合は以下の手順で出来ます：
-## 必要なビルド用パッケージ（依存関係）
-- ビルドには以下の開発用ヘッダ（-dev / -devel）と `meson`（或いは `gcc`）が必要です。  
-• libgedit-tepl-dev / libgedit-gtksourceview-dev / libgedit-amtk-dev  
-• libpeas-dev  
-• libgtk-3-dev
-- コンパイラによる容量差は以下の通りです：
+<!--
+## Snippets の追加
+1. `Menu`（&#9776;） ⇨ `Tools` ⇨ `Manage Snippets` ⇨ `Snippets Manager` 管理画面を開きます。  
 
-| コンパイラ | 容量(KiB) |   
-| --- | --- |
-| `Meson.build` | 138.1 |   
-| `gcc` | 80.2 | 
-
-## （A）Meson.build
-- `project` 名`gedit-c-exttools`は自由に変更可能です： 
-~~~
-project('gedit-c-exttools', 'c')
-~~~
-- 場合により`libpeas-1.0`が必要な時は以下にします：
-~~~
-peas_dep = dependency('libpeas-1.0')
-~~~
-- 通常 **`build`** 時は`prefix`を `.local` に指定します：
-~~~
-$ meson setup build --prefix=$HOME/.local
-$ ninja -C build install
-~~~
-`/.local/share/gedit/plugins` 以下にインストールされます。
-
-## （B）gcc
-- `gcc` でもコンパイル可能です：
-~~~
-$ gcc -shared -fPIC exttools.c $(pkg-config --cflags --libs gedit libpeas-2) -o libexttools.so
-~~~
-　　⇨ 作業ディレクトリ内に libexttools.so が生成されます。  
-  
-　システムにインストールします：
-~~~
-$ cp libexttools.so exttools.plugin ~/.local/share/gedit/plugins/
-~~~
-
-# Snippets の使用方法
-
-## 管理画面の設定と動作
+2. `Snippets Manager` 画面左下 `+` ボタンで `Trigger` を追加します。
+3. 右面 `Trigger Language` でファイルの種別を設定します（左面の `Language` に連動します）。  
+※ エディタでファイル・タイプが設定されていれば自動的にそれに準じます。
+4. `Shortcut` (例：`<Shift><Alt>W` など)でも `Snippet` を挿入出来ます。  
+※ `Shortcut` は手入力ではなく直接キーを押して設定出来ます。
+5. `Edit` 部に挿入する `Snippet` を記述します。  
+※ 記述には、プレースホルダーとして `$0` `$1` `$2` などを使い `Tab` で入力の移動を制御出来ます。
+5. `Close` ボタンで閉じると内容は保存されます。
+6. `Language` で指定されたファイル・タイプの文書で「`Trigger` 文字列 + `Tab`」かショートカットで `Snippet` を挿入出来ます。  
+-->
+## 管理画面の設定
+- `Menu`（&#9776;） ⇨ `Tools` ⇨ `Manage Snippets` ⇨ `Snippets Manager` 管理画面を開きます。  
 
 <table>
   <thead>
@@ -106,46 +77,115 @@ $ cp libexttools.so exttools.plugin ~/.local/share/gedit/plugins/
     </tr>
       <td><b>Snippet Content</b></td>
       <td colspan="2">・挿入する Snippet の内容を記述します。<br>
-      ・<code>$0</code>で挿入後のカーソル位置を指定出来ます</td>
+      ・<code>$0</code>で挿入後のカーソル<strong>最終位置</strong>を指定出来ます</td>
     </tr>
   </tbody>
 </table>
 
-## (A) スニペットの新規作成
-1. 最初に `Filter:` で作成対象言語を選びます。
-2. `＋` ボタンでに新規作成します。
-3. `new_snip` を `Prefix` 文字列に変更します。
+## スニペットの新規作成
+1. 最初に画面左上 `Filter:` で作成対象言語を選びます。
+2. 画面左下 `＋` ボタンで新規作成します。
+3. `Trigger` 欄に入力された `new_snip` を `Prefix` となる文字列に変更します。  
+例：`date`, `adr`(address), `itmz`(itemize)
 
  | 項目 | 入力値 |
  | --- | --- |
  | Target | new_snip |
  | Language | ファイル・タイプ |
 
-- 新規ドキュメント（*無題のドキュメント）の場合は、`Filter:` に `All` が設定されます。  
+- 新規ドキュメント（無題のドキュメント）の場合は、`Filter:` に `All` が設定されます。  
 - ファイル・タイプは、エディタの `Status Bar` で選択されている場合はそのタイプが設定されます。  
 - `gedit` が認識できる全言語（c, cpp, python3, rust, go, java, sh, html, css, js, json, xml, makefile など数百種類）をドロップダウンから選べます。
+4. `Edit:` 画面に、挿入する `Snippet` を記述します。  
+
+## スニペット例
+### (A)
+`Trigger`：`date`
+~~~
+$DATE: $1       
+$DATETIME: $2   
+$YEAR: $0
+~~~
+- 開いたドキュメント（指定の `Language`）で`date`を入力して TAB を押すと以下の様に挿入されます。
+<pre><code>2026-12-26: &#124;           // 最初のカーソル位置 ⇨ 入力して TAB を押すと $2 にカーソル位置が移動します
+2026-12-26 05:24:00:    // 入力して TAB を押すと $0 にカーソル位置が移動します
+2026: &#124;                 // 最終カーソル位置		
+</code></pre>
+### (B)
+~~~
+ for (${1:int} ${2:i} = 0; ${2:i} < ${3:n}; ${2:i}++) 
+~~~
+ - スニペットを展開すると、1つ目の `i` を `idx` に書き換えた瞬間に、条件式とインクリメント式の `i` もリアルタイムで  
+ `idx` に同時変化します。
+ - 2箇所目以降に `$2` と省略表記しても自動的に最初の初期値 `i` が引き継がれます。
+
+### (C)
 
 
-## 動作イメージ
-	• for (${1:int} ${2:i} = 0; ${2:i} < ${3:n}; ${2:i}++) のように登録したスニペットを展開すると、1つ目の i を idx に書き換えた瞬間に、条件式とインクリメント式の i もリアルタイムで idx に同時変化します（2箇所目以降に $2 と省略表記しても自動的に最初の初期値 i が引き継がれます）。
+### (D)
+
+
 
 ## 動的変数
-（$DATE、$DATETIME、$YEAR、$FILENAME、$BASENAME、$AUTHOR など）を展開時に評価して自動挿入する機能の実装コードです。
+
+$DATE、$DATETIME、$YEAR、$FILENAME、$BASENAME、$AUTHOR など）を展開時に評価して自動挿入する機能の実装コードです。
 プレースホルダー（$0、$1、${1:default}）の解析より前段階で動的変数を置換するため、たとえば ${1:$FILENAME} のようにプレースホルダーのデフォルト値の中に動的変数を埋め込むことも可能です。
 
-対応する動的変数一覧
+### 対応する動的変数一覧
 
-• $DATE / ${DATE}: 現在の日付（YYYY-MM-DD 形式、例: 2026-12-25）
-• $DATETIME / ${DATETIME}: 現在の日時（YYYY-MM-DD HH:MM:SS 形式）
-• $YEAR / ${YEAR}: 現在の西暦4桁（例: 2026）
-• $FILENAME / ${FILENAME}: 編集中のファイル名（例: main.c、未保存の新規ファイルの場合は Untitled）
-• $BASENAME / ${BASENAME}: 拡張子を除いたファイル名（例: main）
-• $AUTHOR / ${AUTHOR}: 現在のOSユーザの表示名（g_get_real_name()、未設定時はログインユーザ名 g_get_user_name()）
+<table>
+  <thead>
+    <tr>
+      <th>変数</th>
+      <th>表記</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>$DATE / ${DATE}</code></td>
+      <td>現在の日付（YYYY-MM-DD 形式、例: 2026-12-25）</td>
+    </tr>
+    <tr>
+      <td><code>$DATETIME / ${DATETIME}</code></td>
+      <td>現在の日時（YYYY-MM-DD HH:MM:SS 形式）</td>
+    </tr>
+    <tr>
+      <td><code>$YEAR / ${YEAR}</code></td>
+      <td>現在の西暦4桁（例: 2026）</td>
+    </tr>
+    <tr>
+      <td><code>$FILENAME / ${FILENAME}</code></td>
+      <td>編集中のファイル名（例: main.c、未保存の新規ファイルの場合は Untitled）</td>
+    </tr>
+    <tr>
+      <td><code>$BASENAME / ${BASENAME}</code></td>
+      <td>拡張子を除いたファイル名（例: main）</td>
+    </tr>
+    <tr>
+      <td><code>$AUTHOR / ${AUTHOR}</code></td>
+      <td>現在のOSユーザの表示名（g_get_real_name()、未設定時はログインユーザ名 g_get_user_name()）</td>
+    </tr>
+    <tr>
+      <td><code>$BASENAME_UPPER</code></td>
+      <td>拡張子を除いたファイル名をすべて大文字＋英数字以外の記号をアンダースコア（_）に正規化した文字列<br>
+		  （例: my-utils.h → MY_UTILS）。C言語のインクルードガード（`#ifndef` ${1:$BASENAME_UPPER}_H）にそのまま使えます。</td>
+    </tr>
+    <tr>
+      <td><code>$FILENAME_UPPER</code></td>
+      <td>ファイル名の大文字変換版（例: main.c → MAIN.C）。</td>
+    </tr>
+    <tr>
+      <td><code>$UUID</code></td>
+      <td>GLibの g_uuid_string_random() で生成したUUID v4文字列（例: 550e8400-e29b-41d4-a716-446655440000）。</td>
+    </tr>
+    <tr>
+      <td><code>$CLIPBOARD</code></td>
+      <td>現在のクリップボード（GDK_SELECTION_CLIPBOARD）にコピーされているテキスト（空またはテキスト以外の場合は空文字 ""）。</td>
+    </tr>
+  </tbody>
+</table>
 
-
-追加された動的変数一覧
-
-• $BASENAME_UPPER: 拡張子を除いたファイル名をすべて大文字＋英数字以外の記号をアンダースコア（_）に正規化した文字列（例: my-utils.h → MY_UTILS）。C言語のインクルードガード（#ifndef ${1:$BASENAME_UPPER}_H）にそのまま使えます。
+• $BASENAME_UPPER: 拡張子を除いたファイル名をすべて大文字＋英数字以外の記号をアンダースコア（_）に正規化した文字列（例: my-utils.h → MY_UTILS）。C言語のインクルードガード（`#ifndef` ${1:$BASENAME_UPPER}_H）にそのまま使えます。
 • $FILENAME_UPPER: ファイル名の大文字変換版（例: main.c → MAIN.C）。
 • $UUID: GLibの g_uuid_string_random() で生成したUUID v4文字列（例: 550e8400-e29b-41d4-a716-446655440000）。
 • $CLIPBOARD: 現在のクリップボード（GDK_SELECTION_CLIPBOARD）にコピーされているテキスト（空またはテキスト以外の場合は空文字 ""）。
@@ -202,6 +242,54 @@ $YEAR: $0     // 最終移動位置
 	• snippets.ini に shortcut=<Primary><Alt>f の形式で保存・読み込みを行います。
 3. エディタでのショートカットキー直接展開:
 	• 編集中のエディタでショートカットキーを押すと、現在の言語モードに一致するスニペット（または Global スニペット）を検索し、トリガー文字を入力していなくてもカーソル位置に即座に展開します（動的変数・プレースホルダー・ミラーリングもすべて動作します）。
+
+
+
+
+
+
+# 自身によるコンパイル
+- `exttools.c` を修正したい、或いは自身でコンパイルする場合は以下の手順で出来ます：
+## 必要なビルド用パッケージ（依存関係）
+- ビルドには以下の開発用ヘッダ（-dev / -devel）と `meson`（或いは `gcc`）が必要です。  
+• libgedit-tepl-dev / libgedit-gtksourceview-dev / libgedit-amtk-dev  
+• libpeas-dev  
+• libgtk-3-dev
+- コンパイラによる容量差は以下の通りです：
+
+| コンパイラ | 容量(KiB) |   
+| --- | --- |
+| `Meson.build` | 138.1 |   
+| `gcc` | 80.2 | 
+
+## （A）Meson.build
+- `project` 名`gedit-c-exttools`は自由に変更可能です： 
+~~~
+project('gedit-c-exttools', 'c')
+~~~
+- 場合により`libpeas-1.0`が必要な時は以下にします：
+~~~
+peas_dep = dependency('libpeas-1.0')
+~~~
+- 通常 **`build`** 時は`prefix`を `.local` に指定します：
+~~~
+$ meson setup build --prefix=$HOME/.local
+$ ninja -C build install
+~~~
+`/.local/share/gedit/plugins` 以下にインストールされます。
+
+## （B）gcc
+- `gcc` でもコンパイル可能です：
+~~~
+$ gcc -shared -fPIC exttools.c $(pkg-config --cflags --libs gedit libpeas-2) -o libexttools.so
+~~~
+　　⇨ 作業ディレクトリ内に libexttools.so が生成されます。  
+  
+　システムにインストールします：
+~~~
+$ cp libexttools.so exttools.plugin ~/.local/share/gedit/plugins/
+~~~
+
 
 
 
