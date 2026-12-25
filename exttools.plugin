@@ -1,7 +1,0 @@
-[Plugin]
-Module=exttools
-IAge=3
-Name=C External Tools
-Description=Manage and run external scripts from menu
-Authors=ru-museum
-Copyright=Copyright © 2026 ru-museum(github)
