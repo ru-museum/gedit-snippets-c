@@ -49,7 +49,7 @@ meson 1.12.1
 5. `Close` ボタンで閉じると内容は保存されます。
 6. `Language` で指定されたファイル・タイプの文書で「`Trigger` 文字列 + `Tab`」かショートカットで `Snippet` を挿入出来ます。  
 -->
-## 管理画面の設定
+## 管理画面(`Snippets Manager`)の設定
 - `Menu`（&#9776;） ⇨ `Tools` ⇨ `Manage Snippets` ⇨ `Snippets Manager` 管理画面を開きます。  
 
 <table>
@@ -98,8 +98,10 @@ meson 1.12.1
 - `gedit` が認識できる全言語（c, cpp, python3, rust, go, java, sh, html, css, js, json, xml, makefile など数百種類）をドロップダウンから選べます。
 4. `Edit:` 画面に、挿入する `Snippet` を記述します。  
 
-## スニペット例
-### (A)
+## 活用例（スニペット登録例）
+- `Snippet` データは、設定ファイル `.ini` として`Import` と `Outport`が可能です。
+
+#### (A) カーソル位置
 `Trigger`：`date`
 ~~~
 $DATE: $1       
@@ -111,25 +113,46 @@ $YEAR: $0
 2026-12-26 05:24:00:    // 入力して TAB を押すと $0 にカーソル位置が移動します
 2026: &#124;                 // 最終カーソル位置		
 </code></pre>
-### (B)
+#### (B) 条件式とインクリメント
 ~~~
  for (${1:int} ${2:i} = 0; ${2:i} < ${3:n}; ${2:i}++) 
 ~~~
  - スニペットを展開すると、1つ目の `i` を `idx` に書き換えた瞬間に、条件式とインクリメント式の `i` もリアルタイムで  
  `idx` に同時変化します。
  - 2箇所目以降に `$2` と省略表記しても自動的に最初の初期値 `i` が引き継がれます。
+#### (C) ファイルヘッダコメント
+`Trigger`: `head`、`Language`: `c`
+~~~
+/**
+ * @file $FILENAME
+ * @author $AUTHOR
+ * @date $DATE
+ * @brief ${1:Description}
+ */
+$0
+~~~
+- `.c` 上で `head` + `Tab` を押すと、ファイル名・作成者・今日の日付が自動入力され、`${1:Description}` が選択状態になります。
+#### (D) インクルードガード
+`Trigger`: `guard`、`Language`: `c`
+~~~
+#ifndef ${1:$BASENAME}_H
+#define ${1:$BASENAME}_H
+$0
+#endif /* ${1:$BASENAME}_H */
+~~~
+- `utils.h` 上で `guard` + `Tab` を押すと、ファイル名ベースのガード名（`utils_H`）が3箇所すべてにミラーリングされた状態で展開されます。
 
-### (C)
-
-
-### (D)
-
-
+#### (E) Markdown リンク挿入
+`Trigger`: `link`、`Language`: `markdown`
+~~~
+[${1:リンクテキスト}](${2:$CLIPBOARD})$0
+~~~
+- **ブラウザでURLをコピー**した状態で `link` + `Tab` を押すと、リンクテキスト入力後に Tab でクリップボードのURLがデフォルト値として入った括弧内へ移動します。
 
 ## 動的変数
-
-$DATE、$DATETIME、$YEAR、$FILENAME、$BASENAME、$AUTHOR など）を展開時に評価して自動挿入する機能の実装コードです。
-プレースホルダー（$0、$1、${1:default}）の解析より前段階で動的変数を置換するため、たとえば ${1:$FILENAME} のようにプレースホルダーのデフォルト値の中に動的変数を埋め込むことも可能です。
+- `$DATE`、`$DATETIME`、`$YEAR`、`$FILENAME`、`$BASENAME`、`$AUTHOR` などを展開時に評価して自動挿入する機能です。
+- プレースホルダー（`$0`、`$1`、`${1:default}`）の解析より前段階で動的変数を置換するため、たとえば `${1:$FILENAME}` のようにプレースホルダーのデフォルト値の中に動的変数を埋め込むことも可能です。
+- `Snippets Manager` 下部でも一部参照出来ます。
 
 ### 対応する動的変数一覧
 
@@ -167,8 +190,7 @@ $DATE、$DATETIME、$YEAR、$FILENAME、$BASENAME、$AUTHOR など）を展開�
     </tr>
     <tr>
       <td><code>$BASENAME_UPPER</code></td>
-      <td>拡張子を除いたファイル名をすべて大文字＋英数字以外の記号をアンダースコア（_）に正規化した文字列<br>
-		  （例: my-utils.h → MY_UTILS）。C言語のインクルードガード（`#ifndef` ${1:$BASENAME_UPPER}_H）にそのまま使えます。</td>
+      <td>拡張子を除いたファイル名をすべて大文字＋英数字以外の記号をアンダースコア（_）に正規化した文字列（例: my-utils.h → MY_UTILS）。C言語のインクルードガード（`#ifndef` ${1:$BASENAME_UPPER}_H）にそのまま使えます。</td>
     </tr>
     <tr>
       <td><code>$FILENAME_UPPER</code></td>
@@ -185,68 +207,10 @@ $DATE、$DATETIME、$YEAR、$FILENAME、$BASENAME、$AUTHOR など）を展開�
   </tbody>
 </table>
 
-• $BASENAME_UPPER: 拡張子を除いたファイル名をすべて大文字＋英数字以外の記号をアンダースコア（_）に正規化した文字列（例: my-utils.h → MY_UTILS）。C言語のインクルードガード（`#ifndef` ${1:$BASENAME_UPPER}_H）にそのまま使えます。
-• $FILENAME_UPPER: ファイル名の大文字変換版（例: main.c → MAIN.C）。
-• $UUID: GLibの g_uuid_string_random() で生成したUUID v4文字列（例: 550e8400-e29b-41d4-a716-446655440000）。
-• $CLIPBOARD: 現在のクリップボード（GDK_SELECTION_CLIPBOARD）にコピーされているテキスト（空またはテキスト以外の場合は空文字 ""）。
-
-## 活用例（スニペット登録例）
-1. ファイルヘッダコメント（Trigger: head、Language: c）
-~~~
-/**
- * @file $FILENAME
- * @author $AUTHOR
- * @date $DATE
- * @brief ${1:Description}
- */
-$0
-~~~
-- `.c` 上で `head` + `Tab` を押すと、ファイル名・作成者・今日の日付が自動入力され、`${1:Description}` が選択状態になります。
-
-2. インクルードガード（Trigger: guard、Language: c）
-~~~
-#ifndef ${1:$BASENAME}_H
-#define ${1:$BASENAME}_H
-$0
-#endif /* ${1:$BASENAME}_H */
-~~~
-- `utils.h` 上で `guard` + `Tab` を押すと、ファイル名ベースのガード名（`utils_H`）が3箇所すべてにミラーリングされた状態で展開されます。
-
-3. Markdown リンク挿入（Trigger: link、Language: markdown）markdown
-~~~
-[${1:リンクテキスト}](${2:$CLIPBOARD})$0
-~~~
-- **ブラウザでURLをコピー**した状態で `link` + `Tab` を押すと、リンクテキスト入力後に Tab でクリップボードのURLがデフォルト値として入った括弧内へ移動します。
-- `$0` `$1`... を設定すると、入力後 `TAB` で移動が出来ます。
-~~~
-/* コードサンプル */
-$DATE: $1
-$DATETIME: $2
-$YEAR: $0     // 最終移動位置
-~~~
-- `Snippet` データは、設定ファイル `.ini` として`Import` と `Outport`が可能です。
-
-## Snippets の`Import` と `Outport`
-- `Snippet` データは、設定ファイル `.ini` として`Import` と `Outport`が可能です。
-- 保存場所は `/.config/gedit/c-snippets/snippets.ini` です。
-
-## Snippets Manager にショートカットキー（Accelerator）の設定機能
-追加し、エディタ上でそのショートカットキーを押すだけでスニペットを即座に展開できる実装です。
-
-追加される機能の仕様
-
-1. Snippets Manager でのショートカット設定UI:
-	• 右ペインの Target Language の隣（または下）に Shortcut: ボタン とクリアボタン（×）を追加します。
-	• ボタンをクリックしてキーボードの任意の組み合わせ（例: Ctrl+Alt+F や F5 など）を押すと、GTK のアクセラレータ文字列（<Primary><Alt>f 等）として記録・表示されます（Esc でキャンセル、BackSpace で解除）。
-2. INI ファイルへの永続化とインポート/エクスポート対応:
-	• snippets.ini に shortcut=<Primary><Alt>f の形式で保存・読み込みを行います。
-3. エディタでのショートカットキー直接展開:
-	• 編集中のエディタでショートカットキーを押すと、現在の言語モードに一致するスニペット（または Global スニペット）を検索し、トリガー文字を入力していなくてもカーソル位置に即座に展開します（動的変数・プレースホルダー・ミラーリングもすべて動作します）。
-
-
-
-
-
+## Snippets の`Import` と `Export`
+- `Snippet` データは、設定ファイル `.ini` として`Import` と `Export`が可能です。  
+（`Snippets Manager` 画面左下のボタン `Import snippets from INI file` `Export all snippets to INI file`）
+- 保存場所は `/.config/gedit/c-snippets/snippets.ini` となります。
 
 # 自身によるコンパイル
 - `exttools.c` を修正したい、或いは自身でコンパイルする場合は以下の手順で出来ます：
@@ -255,12 +219,6 @@ $YEAR: $0     // 最終移動位置
 • libgedit-tepl-dev / libgedit-gtksourceview-dev / libgedit-amtk-dev  
 • libpeas-dev  
 • libgtk-3-dev
-- コンパイラによる容量差は以下の通りです：
-
-| コンパイラ | 容量(KiB) |   
-| --- | --- |
-| `Meson.build` | 138.1 |   
-| `gcc` | 80.2 | 
 
 ## （A）Meson.build
 - `project` 名`gedit-c-exttools`は自由に変更可能です： 
