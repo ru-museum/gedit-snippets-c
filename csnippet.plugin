@@ -1,8 +1,0 @@
-[Plugin]
-Module=csnippet
-IAge=3
-Name=C Snippets
-Description=Snippets written in C for gedit(right-click menu or Ctrl+Alt+M)
-Authors=ru-museum
-Copyright=Copyright © 2026 ru-museum(github)
-
