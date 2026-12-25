@@ -221,9 +221,9 @@ $0
 • libgtk-3-dev
 
 ## （A）Meson.build
-- `project` 名`gedit-c-exttools`は自由に変更可能です： 
+- `project` 名`gedit-c-snippets`は自由に変更可能です： 
 ~~~
-project('gedit-c-exttools', 'c')
+project('gedit-c-snippets', 'c')
 ~~~
 - 場合により`libpeas-1.0`が必要な時は以下にします：
 ~~~
@@ -239,22 +239,14 @@ $ ninja -C build install
 ## （B）gcc
 - `gcc` でもコンパイル可能です：
 ~~~
-$ gcc -shared -fPIC exttools.c $(pkg-config --cflags --libs gedit libpeas-2) -o libexttools.so
+$ gcc -shared -fPIC csnippet.c $(pkg-config --cflags --libs gedit libpeas-2) -o libcsnippet.so
 ~~~
-　　⇨ 作業ディレクトリ内に libexttools.so が生成されます。  
+　　⇨ 作業ディレクトリ内に libcsnippet.so が生成されます。  
   
 　システムにインストールします：
 ~~~
-$ cp libexttools.so exttools.plugin ~/.local/share/gedit/plugins/
+$ cp libcsnippet.so csnippet.plugin ~/.local/share/gedit/plugins/
 ~~~
-
-
-
-
-# TODO 
-- 同一番号のプレースホルダー同期（ミラーリング）: 上記の ${2:i} のように同じ番号を複数箇所に書いたとき、1箇所目を書き換えると他の箇所もリアルタイムに同時書き換えされる機能
-- 動的変数（$DATE、$FILENAME など）の展開: 展開時に現在の日付や編集中のファイル名を自動挿入する機能
-
 
 # 利用上の注意 
 - 利用に当たっては著作権に配慮し、以下の「**AI による概要**」を参考にして下さい。
