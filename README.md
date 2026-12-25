@@ -77,7 +77,7 @@ $ gcc -shared -fPIC exttools.c $(pkg-config --cflags --libs gedit libpeas-2) -o 
 $ cp libexttools.so exttools.plugin ~/.local/share/gedit/plugins/
 ~~~
 
-# External Tools の使用方法
+# Snippets の使用方法
 
 ## 管理画面の設定と動作
 
@@ -85,121 +85,130 @@ $ cp libexttools.so exttools.plugin ~/.local/share/gedit/plugins/
   <thead>
     <tr>
       <th>設定項目</th>
-      <th>内容</th>
       <th>入力オプション</th>
-      <th>動作</th>
+      <th>内容</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td rowspan="3"><b>Save</b></td>
-      <td rowspan="3">保存</td>
-      <td>Nothing</td>
-      <td>何もしない </td>
+      <td rowspan="2"><b>Filter</b></td>
+      <td>Trigger</td>
+      <td>Snippet 挿入のトリガーとする文字列（ <code>Trigger 文字列</code> + <code>Tab</code>で動作します）</td>
     </tr>
     <tr>
-      <td>Current document</td>
-      <td>現在のドキュメントのみ保存してから実行（gcc 等に便利）</td>
+      <td>Language</td>
+      <td>・Snippet 出力対象のファイル・タイプ（<code>Global</code> は全ファイル共通）。<br>・右ペインの <code>Target Language</code> で設定した言語タイプが設定されます。</td>
     </tr>
     <tr>
-      <td>All documents</td>
-      <td>開いている全ドキュメントを保存してから実行</td>
+      <td><b>Target Language</b></td>
+      <td colspan="2">・対象とするファイル・タイプ ( 例：<code>js</code>, <code>sh</code> )。<br>
+      ・プルダウン・リスト<code>&nbsp;&or;&nbsp;</code>から選択します。</td>
     </tr>
-    <tr>
-      <td rowspan="5"><b>Input</b></td>
-      <td rowspan="5">標準入力への渡し方</td>
-      <td>Nothing</td>
-      <td>何も渡さない</td>
-    </tr>
-    <tr>
-      <td>Current document</td>
-      <td>ドキュメント全体のテキストを標準入力へ流す</td>
-    </tr>
-    <tr>
-      <td>Current selection</td>
-      <td>選択範囲（未選択時はドキュメント全体）を流す</td>
-    </tr>
-    <tr>
-      <td>Current line</td>
-      <td>カーソル行のテキストを流す</td>
-    </tr>
-    <tr>
-      <td>Current word</td>
-      <td>カーソル位置の単語を流す</td>
-    </tr>
-    <tr>
-      <td rowspan="5"><b>Output</b></td>
-      <td rowspan="5">実行結果の出力先</td>
-      <td>Display in bottom pane</td>
-      <td>下部パネルにリアルタイム出力（デフォルト）</td>
-    </tr>
-    <tr>
-      <td>Replace current document</td>
-      <td>実行完了後、ドキュメント全体を出力で置換</td>
-    </tr>
-    <tr>
-      <td>Replace current selection</td>
-      <td>実行完了後、選択範囲を出力で置換</td>
-    </tr>
-    <tr>
-      <td>Insert at cursor position</td>
-      <td>実行完了後、カーソル位置に出力を挿入</td>
-    </tr>
-    <tr>
-      <td>Create new document</td>
-      <td>新規タブを作成して出力を書き込む</td>
-    </tr>
-    <tr>
-      <td rowspan="4"><b>Applicability</b></td>
-      <td rowspan="4">実行条件</td>
-      <td>All documents</td>
-      <td>常に実行可能</td>
-    </tr>
-    <tr>
-      <td>All documents except untitled</td>
-      <td>未保存（無題）のドキュメントでは実行をスキップ</td>
-    </tr>
-    <tr>
-      <td>Local files only</td>
-      <td>ローカルファイル（file://）のみ実行可能</td>
-    </tr>
-    <tr>
-      <td>Remote files only</td>
-      <td>リモートファイルのみ実行可能</td>
-    </tr>
-    <tr>
-      <td><b>Languages</b></td>
-      <td>対象言語ID</td>
-      <td>All documents</td>
-      <td>カンマ区切りで <i>c, cpp, python3</i> のように指定（空欄なら全言語対象)。現在のドキュメントの GtkSourceLanguage ID と一致しない場合は実行をスキップします。</td>
+      <td><b>Snippet Content</b></td>
+      <td colspan="2">・挿入する Snippet の内容を記述します。<br>
+      ・<code>$0</code>で挿入後のカーソル位置を指定出来ます</td>
     </tr>
   </tbody>
 </table>
 
-## (A) 動作の確認
-1. 添付の `Hello` ファイルを `/.config/gedit/tools/` に保存します。
-2. 任意のタブで `<Control>` + `<Shift>` + `H` を押しますと結果が `Tool Output` に表示されます。
+## (A) スニペットの新規作成
+1. 最初に `Filter:` で作成対象言語を選びます。
+2. `＋` ボタンでに新規作成します。
+3. `new_snip` を `Prefix` 文字列に変更します。
 
-## (B) 添付script(Tex 用) の利用 
-1. Menu（&#9776;） ⇨ `Tools` ⇨ `External Tools` ⇨ `Manage External Tools..` で管理画面を開きます。  
-2. 画面左下 `+ New` ボタンで `Tool` を新規作成します。
-3. 各設定値を入力します：
- 
-| 項目 | 設定値 |
-| --- | --- |
-| **Tool Name** | Lualatex Build |
-| **Shortcut** | &lt;Alt&gt;F5 |
-| **Edit** | script(`lualatex-build.sh`) を貼付けます |
-| **Save** | Current document |
-| **Input** | Current document |
-| **Output** | Display in bottom pane |
-| **Applicability** | Local files only |
-| **Languages** | latex |
+ | 項目 | 入力値 |
+ | --- | --- |
+ | Target | new_snip |
+ | Language | ファイル・タイプ |
 
-4. `Save Tool` で保存し管理画面を閉じます。  
-※ 追加された `tools` は`/.config/gedit/tools/` に保存されます。
-5. 任意の `.tex` ファイルを開き、`<Alt>F5` を押すと `Bottom Pane` の `Tool Output` に 処理内容が表示され `PDF` が開かれます。  
-※ `PDF` を開くには、`PDFViewer`（Atril）が必要です（変更可）。  
+- 新規ドキュメント（*無題のドキュメント）の場合は、`Filter:` に `All` が設定されます。  
+- ファイル・タイプは、エディタの `Status Bar` で選択されている場合はそのタイプが設定されます。  
+- `gedit` が認識できる全言語（c, cpp, python3, rust, go, java, sh, html, css, js, json, xml, makefile など数百種類）をドロップダウンから選べます。
+
+
+## 動作イメージ
+	• for (${1:int} ${2:i} = 0; ${2:i} < ${3:n}; ${2:i}++) のように登録したスニペットを展開すると、1つ目の i を idx に書き換えた瞬間に、条件式とインクリメント式の i もリアルタイムで idx に同時変化します（2箇所目以降に $2 と省略表記しても自動的に最初の初期値 i が引き継がれます）。
+
+## 動的変数
+（$DATE、$DATETIME、$YEAR、$FILENAME、$BASENAME、$AUTHOR など）を展開時に評価して自動挿入する機能の実装コードです。
+プレースホルダー（$0、$1、${1:default}）の解析より前段階で動的変数を置換するため、たとえば ${1:$FILENAME} のようにプレースホルダーのデフォルト値の中に動的変数を埋め込むことも可能です。
+
+対応する動的変数一覧
+
+• $DATE / ${DATE}: 現在の日付（YYYY-MM-DD 形式、例: 2026-12-25）
+• $DATETIME / ${DATETIME}: 現在の日時（YYYY-MM-DD HH:MM:SS 形式）
+• $YEAR / ${YEAR}: 現在の西暦4桁（例: 2026）
+• $FILENAME / ${FILENAME}: 編集中のファイル名（例: main.c、未保存の新規ファイルの場合は Untitled）
+• $BASENAME / ${BASENAME}: 拡張子を除いたファイル名（例: main）
+• $AUTHOR / ${AUTHOR}: 現在のOSユーザの表示名（g_get_real_name()、未設定時はログインユーザ名 g_get_user_name()）
+
+
+追加された動的変数一覧
+
+• $BASENAME_UPPER: 拡張子を除いたファイル名をすべて大文字＋英数字以外の記号をアンダースコア（_）に正規化した文字列（例: my-utils.h → MY_UTILS）。C言語のインクルードガード（#ifndef ${1:$BASENAME_UPPER}_H）にそのまま使えます。
+• $FILENAME_UPPER: ファイル名の大文字変換版（例: main.c → MAIN.C）。
+• $UUID: GLibの g_uuid_string_random() で生成したUUID v4文字列（例: 550e8400-e29b-41d4-a716-446655440000）。
+• $CLIPBOARD: 現在のクリップボード（GDK_SELECTION_CLIPBOARD）にコピーされているテキスト（空またはテキスト以外の場合は空文字 ""）。
+
+## 活用例（スニペット登録例）
+1. ファイルヘッダコメント（Trigger: head、Language: c）
+~~~
+/**
+ * @file $FILENAME
+ * @author $AUTHOR
+ * @date $DATE
+ * @brief ${1:Description}
+ */
+$0
+~~~
+- `.c` 上で `head` + `Tab` を押すと、ファイル名・作成者・今日の日付が自動入力され、`${1:Description}` が選択状態になります。
+
+2. インクルードガード（Trigger: guard、Language: c）
+~~~
+#ifndef ${1:$BASENAME}_H
+#define ${1:$BASENAME}_H
+$0
+#endif /* ${1:$BASENAME}_H */
+~~~
+- `utils.h` 上で `guard` + `Tab` を押すと、ファイル名ベースのガード名（`utils_H`）が3箇所すべてにミラーリングされた状態で展開されます。
+
+3. Markdown リンク挿入（Trigger: link、Language: markdown）markdown
+~~~
+[${1:リンクテキスト}](${2:$CLIPBOARD})$0
+~~~
+- **ブラウザでURLをコピー**した状態で `link` + `Tab` を押すと、リンクテキスト入力後に Tab でクリップボードのURLがデフォルト値として入った括弧内へ移動します。
+- `$0` `$1`... を設定すると、入力後 `TAB` で移動が出来ます。
+~~~
+/* コードサンプル */
+$DATE: $1
+$DATETIME: $2
+$YEAR: $0     // 最終移動位置
+~~~
+- `Snippet` データは、設定ファイル `.ini` として`Import` と `Outport`が可能です。
+
+## Snippets の`Import` と `Outport`
+- `Snippet` データは、設定ファイル `.ini` として`Import` と `Outport`が可能です。
+- 保存場所は `/.config/gedit/c-snippets/snippets.ini` です。
+
+## Snippets Manager にショートカットキー（Accelerator）の設定機能
+追加し、エディタ上でそのショートカットキーを押すだけでスニペットを即座に展開できる実装です。
+
+追加される機能の仕様
+
+1. Snippets Manager でのショートカット設定UI:
+	• 右ペインの Target Language の隣（または下）に Shortcut: ボタン とクリアボタン（×）を追加します。
+	• ボタンをクリックしてキーボードの任意の組み合わせ（例: Ctrl+Alt+F や F5 など）を押すと、GTK のアクセラレータ文字列（<Primary><Alt>f 等）として記録・表示されます（Esc でキャンセル、BackSpace で解除）。
+2. INI ファイルへの永続化とインポート/エクスポート対応:
+	• snippets.ini に shortcut=<Primary><Alt>f の形式で保存・読み込みを行います。
+3. エディタでのショートカットキー直接展開:
+	• 編集中のエディタでショートカットキーを押すと、現在の言語モードに一致するスニペット（または Global スニペット）を検索し、トリガー文字を入力していなくてもカーソル位置に即座に展開します（動的変数・プレースホルダー・ミラーリングもすべて動作します）。
+
+
+
+# TODO 
+- 同一番号のプレースホルダー同期（ミラーリング）: 上記の ${2:i} のように同じ番号を複数箇所に書いたとき、1箇所目を書き換えると他の箇所もリアルタイムに同時書き換えされる機能
+- 動的変数（$DATE、$FILENAME など）の展開: 展開時に現在の日付や編集中のファイル名を自動挿入する機能
+
 
 # 利用上の注意 
 - 利用に当たっては著作権に配慮し、以下の「**AI による概要**」を参考にして下さい。
