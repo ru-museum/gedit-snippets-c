@@ -67,7 +67,7 @@ meson 1.12.1
     </tr>
     <tr>
       <td><b>Shortcut</b></td>
-      <td colspan="2">・<code>None(Click to set)</code> にフォーカスすると <code>Press shortcut keys...(Esc to cancel)</code> に変わります。カーソルを当て設定したいキーの組み合わを同時に押して入力します（例：`Shift+Alt+W`）。</td>
+      <td colspan="2">・<code>None(Click to set)</code> にフォーカスすると <code>Press shortcut keys...(Esc to cancel)</code> に変わります。カーソルを当て設定したいキーの組み合わを同時に押して入力します（例：<code>Shift+Alt+W</code>）。</td>
     </tr>
     <tr>
       <td><b>Edit</b></td>
@@ -142,7 +142,7 @@ $0
 ~~~
 [${1:リンクテキスト}](${2:$CLIPBOARD})$0
 ~~~
-- **ブラウザでURLをコピー**した状態で `link` + `Tab` を押すと、リンクテキスト入力後に Tab でクリップボードのURLがデフォルト値として入った括弧内へ移動します。
+- **ブラウザなどでURLをコピーした状態**（クリップボード）で `link` + `Tab` を押すと、`URL`が（ ）内に貼付けられ、[リンクテキスト]欄にリンク先を入力後 `Tab` を押すと（`$2`:`URL`）内へ移動し更に `Tab` を押す`$0`へ移動します。
 
 ## 動的変数
 - `$DATE`、`$DATETIME`、`$YEAR`、`$FILENAME`、`$BASENAME`、`$AUTHOR` などを展開時に評価して自動挿入する機能です。
