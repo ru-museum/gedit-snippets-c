@@ -25,30 +25,16 @@ meson 1.12.1
 # Snippets の使用方法
 
 ## プラグインの配置と有効化
-1. プラグインファイル`exttools.plugin`と`libexttools.so`を以下に配置します：
+1. プラグインファイル`csnippet.plugin`と`libcsnippet.so`を以下に配置します：
 ~~~
 /.local/share/gedit/plugins/
-                        ├── exttools.plugin
-                        └── libexttools.so
+                        ├── csnippet.plugin
+                        └── libcsnippet.so
 ~~~
 2. プラグインを有効化します：  
  Menu（☰） ⇨ 設定（Preferences） ⇨ Plugins  
-[レ] &nbsp;&nbsp;**C External Tools**
+[レ] &nbsp;&nbsp;**C Snippets**
 
-<!--
-## Snippets の追加
-1. `Menu`（&#9776;） ⇨ `Tools` ⇨ `Manage Snippets` ⇨ `Snippets Manager` 管理画面を開きます。  
-
-2. `Snippets Manager` 画面左下 `+` ボタンで `Trigger` を追加します。
-3. 右面 `Trigger Language` でファイルの種別を設定します（左面の `Language` に連動します）。  
-※ エディタでファイル・タイプが設定されていれば自動的にそれに準じます。
-4. `Shortcut` (例：`<Shift><Alt>W` など)でも `Snippet` を挿入出来ます。  
-※ `Shortcut` は手入力ではなく直接キーを押して設定出来ます。
-5. `Edit` 部に挿入する `Snippet` を記述します。  
-※ 記述には、プレースホルダーとして `$0` `$1` `$2` などを使い `Tab` で入力の移動を制御出来ます。
-5. `Close` ボタンで閉じると内容は保存されます。
-6. `Language` で指定されたファイル・タイプの文書で「`Trigger` 文字列 + `Tab`」かショートカットで `Snippet` を挿入出来ます。  
--->
 ## 管理画面(`Snippets Manager`)の設定
 - `Menu`（&#9776;） ⇨ `Tools` ⇨ `Manage Snippets` ⇨ `Snippets Manager` 管理画面を開きます。  
 
@@ -95,7 +81,7 @@ meson 1.12.1
 
 - 新規ドキュメント（無題のドキュメント）の場合は、`Filter:` に `All` が設定されます。  
 - ファイル・タイプは、エディタの `Status Bar` で選択されている場合はそのタイプが設定されます。  
-- `gedit` が認識できる全言語（c, cpp, python3, rust, go, java, sh, html, css, js, json, xml, makefile など数百種類）をドロップダウンから選べます。
+- `gedit` が認識できる全言語（c, cpp, python3, rust, go, java, sh, html, css, js, json, xml, makefile など数百種類）をドロップダウンから選べます。`Global` は全てのドキュメントに共通です。
 4. `Edit:` 画面に、挿入する `Snippet` を記述します。  
 
 ## 活用例（スニペット登録例）
@@ -207,13 +193,13 @@ $0
   </tbody>
 </table>
 
-## Snippets の`Import` と `Export`
+## Snippets データの`Import` と `Export`
 - `Snippet` データは、設定ファイル `.ini` として`Import` と `Export`が可能です。  
 （`Snippets Manager` 画面左下のボタン `Import snippets from INI file` `Export all snippets to INI file`）
 - 保存場所は `/.config/gedit/c-snippets/snippets.ini` となります。
 
 # 自身によるコンパイル
-- `exttools.c` を修正したい、或いは自身でコンパイルする場合は以下の手順で出来ます：
+- `csnippet.c` を修正したい、或いは自身でコンパイルする場合は以下の手順で出来ます：
 ## 必要なビルド用パッケージ（依存関係）
 - ビルドには以下の開発用ヘッダ（-dev / -devel）と `meson`（或いは `gcc`）が必要です。  
 • libgedit-tepl-dev / libgedit-gtksourceview-dev / libgedit-amtk-dev  
