@@ -57,11 +57,20 @@ meson 1.12.1
       <td>・Snippet 出力対象のファイル・タイプ（<code>Global</code> は全ファイル共通）。<br>・右ペインの <code>Target Language</code> で設定した言語タイプが設定されます。</td>
     </tr>
     <tr>
+      <td><b>Search</b></td>
+      <td colspan="2">・<code>Trigger</code> 或いは <code>Content</code> の検索が出来ます。</td>
+    </tr>
+    <tr>
       <td><b>Target Language</b></td>
       <td colspan="2">・対象とするファイル・タイプ ( 例：<code>js</code>, <code>sh</code> )。<br>
       ・プルダウン・リスト<code>&nbsp;&or;&nbsp;</code>から選択します。</td>
     </tr>
-      <td><b>Snippet Content</b></td>
+    <tr>
+      <td><b>Shortcut</b></td>
+      <td colspan="2">・<code>None(Click to set)</code> にフォーカスすると <code>Press shortcut keys...(Esc to cancel)</code> に変わります。カーソルを当て設定したいキーの組み合わを同時に押して入力します（例：`Shift+Alt+W`）。</td>
+    </tr>
+    <tr>
+      <td><b>Edit</b></td>
       <td colspan="2">・挿入する Snippet の内容を記述します。<br>
       ・<code>$0</code>で挿入後のカーソル<strong>最終位置</strong>を指定出来ます</td>
     </tr>
