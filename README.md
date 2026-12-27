@@ -67,7 +67,7 @@ meson 1.12.1
     </tr>
     <tr>
       <td><b>Shortcut</b></td>
-      <td colspan="2">・<code>None(Click to set)</code> にフォーカスすると <code>Press shortcut keys...(Esc to cancel)</code> に変わります。カーソルを当て設定したいキーの組み合わを同時に押して入力します（例：<code>Shift+Alt+W</code>）。</td>
+      <td colspan="2">・<code>None(Click to set)</code> にフォーカスすると <code>Press shortcut keys...(Esc to cancel)</code> に変わります。カーソルを当て設定したいキーの組合せを同時に押して入力します（例：<code>Shift+Alt+W</code>）。</td>
     </tr>
     <tr>
       <td><b>Edit</b></td>
