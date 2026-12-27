@@ -94,7 +94,7 @@ meson 1.12.1
 4. `Edit:` 画面に、挿入する `Snippet` を記述します。  
 
 ## 活用例（スニペット登録例）
-- `Snippet` データは、設定ファイル `.ini` として`Import` と `Outport`が可能です。
+- `Snippet` データは、設定ファイル `.ini` として`Import` と `Export`が可能です。
 
 #### (A) カーソル位置
 `Trigger`：`date`
