@@ -202,6 +202,31 @@ $0
   </tbody>
 </table>
 
+## 環境変数
+- `Snippets` の使用法も含め以下を参照して下さい：  
+[**Apps/Gedit/Plugins/Snippets**](https://wiki.gnome.org/Apps/Gedit/Plugins/Snippets)
+- 使用出来る gedit の**環境変数**は以下のものがあります。
+
+| 環境変数 | 値の取得内容 | 
+| --- | --- | 
+| $GEDIT_SELECTED_TEXT | The currently selected text |
+| $GEDIT_CURRENT_WORD | The word where the cursor currently is |
+| $GEDIT_FILENAME | The full filename of the document, empty string when the document isn't saved yet |
+| $GEDIT_BASENAME | The basename of the filename of the document, empty string when the document isn't saved yet  |
+| $GEDIT_SELECTED_TEXT | The currently selected text |
+| $GEDIT_CURRENT_WORD | The word where the cursor currently is |
+| $GEDIT_CURRENT_LINE | The line where the cursor currently is |
+| $GEDIT_CURRENT_LINE_NUMBER | The line number where the cursor currently is |
+| $GEDIT_CURRENT_DOCUMENT_URI | The current document uri |
+| $GEDIT_CURRENT_DOCUMENT_NAME | The current document name (the document basename) |
+| $GEDIT_CURRENT_DOCUMENT_SCHEME | The current document uri scheme (file/ftp/ssh) |
+| $GEDIT_CURRENT_DOCUMENT_PATH | The current document path (for local files) |
+| $GEDIT_CURRENT_DOCUMENT_DIR | The current document directory |
+| $GEDIT_CURRENT_DOCUMENT_TYPE | The current document content type |
+| $GEDIT_CURRENT_DOCUMENTS_URI | List of uris of all open documents |
+| $GEDIT_CURRENT_DOCUMENTS_PATH | List of paths of all open documents |
+
+
 ## Snippets データの`Import` と `Export`
 - `Snippet` データは、設定ファイル `.ini` として`Import` と `Export`が可能です。  
 （`Snippets Manager` 画面左下のボタン `Import snippets from INI file` `Export all snippets to INI file`）
