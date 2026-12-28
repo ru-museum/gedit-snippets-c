@@ -204,7 +204,8 @@ $0
 
 ## 環境変数
 - `Snippets` の使用法も含め以下を参照して下さい：  
-[**Apps/Gedit/Plugins/Snippets**](https://wiki.gnome.org/Apps/Gedit/Plugins/Snippets)
+[**Apps/Gedit/Plugins/Snippets**](https://wiki.gnome.org/Apps/Gedit/Plugins/Snippets)  
+//wiki.gnome.org/Apps/Gedit/Plugins/Snippets)  
 - 使用出来る gedit の**環境変数**は以下のものがあります。
 
 | 環境変数 | 値の取得内容 | 
